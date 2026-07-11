@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --theme-bg: #09090b;
+  --theme-bg-subtle: #111114;
+  --theme-surface: #18181b;
+  --theme-surface-hover: #1f1f23;
+  --theme-surface-active: #27272a;
+  --theme-border: #3f3f46;
+  --theme-border-subtle: #27272a;
+  --theme-text: #fafafa;
+  --theme-text-muted: #a1a1aa;
+  --theme-text-subtle: #71717a;
+  --theme-accent: #f59e0b;
+  --theme-accent-hover: #fbbf24;
+  --theme-accent-muted: #f59e0b22;
+  --theme-accent-text: #0a0a0a;
+  --theme-script-heading: #fafafa;
+  --theme-script-action: #d4d4d8;
+  --theme-script-character: #e4e4e7;
+  --theme-script-dialogue: #e4e4e7;
+  --theme-script-parenthetical: #a1a1aa;
+  --theme-script-transition: #d4d4d8;
+  --theme-success: #34d399;
+  --theme-danger: #f87171;
+  --theme-gradient-from: #f59e0b;
+  --theme-gradient-via: #18181b;
+  --theme-gradient-to: #09090b;
+  --theme-glow: #f59e0b33;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--theme-bg);
+  --color-bg-subtle: var(--theme-bg-subtle);
+  --color-surface: var(--theme-surface);
+  --color-surface-hover: var(--theme-surface-hover);
+  --color-surface-active: var(--theme-surface-active);
+  --color-border: var(--theme-border);
+  --color-border-subtle: var(--theme-border-subtle);
+  --color-fg: var(--theme-text);
+  --color-fg-muted: var(--theme-text-muted);
+  --color-fg-subtle: var(--theme-text-subtle);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-muted: var(--theme-accent-muted);
+  --color-accent-fg: var(--theme-accent-text);
+  --color-success: var(--theme-success);
+  --color-danger: var(--theme-danger);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-courier), "Courier New", monospace;
+  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.script-editor textarea {
+  font-family: var(--font-mono);
+}
+
+/* Ambient background mesh */
+.app-mesh {
+  background-color: var(--theme-bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% -10%, color-mix(in srgb, var(--theme-gradient-from) 18%, transparent), transparent),
+    radial-gradient(ellipse 60% 50% at 90% 10%, color-mix(in srgb, var(--theme-gradient-from) 10%, transparent), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, color-mix(in srgb, var(--theme-gradient-via) 40%, transparent), transparent);
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--theme-surface) 75%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--theme-border-subtle);
+}
+
+.card-glow {
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.card-glow:hover {
+  border-color: color-mix(in srgb, var(--theme-accent) 35%, var(--theme-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme-accent) 10%, transparent),
+    0 8px 32px color-mix(in srgb, var(--theme-glow) 60%, transparent);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--theme-text) 0%, var(--theme-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.script-scene-heading { color: var(--theme-script-heading); }
+.script-action { color: var(--theme-script-action); }
+.script-character { color: var(--theme-script-character); }
+.script-dialogue { color: var(--theme-script-dialogue); }
+.script-parenthetical { color: var(--theme-script-parenthetical); }
+.script-transition { color: var(--theme-script-transition); }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-text-subtle);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--theme-accent) 35%, transparent);
 }
